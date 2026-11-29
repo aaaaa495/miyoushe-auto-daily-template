@@ -125,7 +125,8 @@ async function getUserGameRoles(gameBiz, headers) {
   }
 
   // Try getUserGameRolesByCookie
-  if (headers.Cookie.includes('cookie_token=')) {
+  // 兼容 cookie_token_v2 / cookie_token_v2_v2 等新版 Cookie 命名
+  if (/(^|;\s*)cookie_token(_v2)?=/.test(headers.Cookie)) {
     const url = `${ADDR_TAKUMI}/binding/api/getUserGameRolesByCookie?game_biz=${gameBiz}`;
     const data = await request(url, { method: 'GET', headers });
     if (data && data.retcode === 0) return data.data.list;
@@ -133,7 +134,8 @@ async function getUserGameRoles(gameBiz, headers) {
   }
 
   // Try getUserGameRolesByLtoken
-  if (headers.Cookie.includes('ltoken=')) {
+  // 兼容 ltoken_v2 / ltuid_v2 等新版 Cookie 命名
+  if (/(^|;\s*)ltoken(_v2)?=/.test(headers.Cookie)) {
     const url = `${ADDR_TAKUMI}/binding/api/getUserGameRolesByLtoken?game_biz=${gameBiz}`;
     const data = await request(url, { method: 'GET', headers });
     if (data && data.retcode === 0) return data.data.list;
